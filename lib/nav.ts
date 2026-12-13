@@ -1,5 +1,6 @@
-/** Sidebar navigation: one entry per AI use case. */
+/** Sidebar navigation: the approach note first, then one entry per AI use case. */
 export const NAV = [
+  { href: "/approach", label: "Approach", short: "A", blurb: "From plots to decisions" },
   { href: "/", label: "Early warning", short: "1", blurb: "Disruption management" },
   { href: "/manpower", label: "Manpower planning", short: "2", blurb: "Forecast to roster" },
   { href: "/flow", label: "Flow optimisation", short: "3", blurb: "Slotting, ULD, docks" },

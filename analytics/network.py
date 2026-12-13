@@ -9,10 +9,10 @@ Interview talking points
 * "Gap to best": for each KPI, how far each station is from the best
   station, in absolute units and %. Best = highest for throughput and SLA,
   lowest for dwell.
-* Raw rankings can mislead. A transshipment-heavy, highly automated hub
+* Raw rankings can mislead. A transhipment-heavy, highly automated hub
   will always move more tonnes per staff-hour than a small station handling
   lots of pharma and dangerous goods. So we fit an OLS regression
-      productivity ~ transshipment share + automation level + special-cargo share
+      productivity ~ transhipment share + automation level + special-cargo share
   (statsmodels) and compare each station with what its MIX predicts. The
   residual (actual - expected) is the fair, mix-adjusted performance gap.
 * Opportunity sizing: if every station below the best quartile reached the
@@ -26,11 +26,11 @@ import statsmodels.formula.api as smf
 
 from config import AS_OF, SEED, rng
 
-# Fictional stations: (code, description, transshipment share, automation 1-5,
+# Fictional stations: (code, description, transhipment share, automation 1-5,
 # special-cargo share, size in monthly tonnes, hidden "management quality"
 # effect on productivity that the mix cannot explain).
 STATIONS = [
-    ("ALP", "Mega hub, transshipment-heavy", 0.62, 5, 0.10, 52000, 0.00),
+    ("ALP", "Mega hub, transhipment-heavy", 0.62, 5, 0.10, 52000, 0.00),
     ("BRV", "Large hub, origin/destination", 0.35, 4, 0.14, 38000, 0.12),
     ("CYN", "Large hub, pharma gateway", 0.30, 4, 0.28, 30000, 0.05),
     ("DLT", "Mid-size hub, e-commerce", 0.45, 3, 0.08, 24000, -0.10),
@@ -39,7 +39,9 @@ STATIONS = [
     ("GLF", "Regional station", 0.15, 2, 0.18, 7000, 0.02),
     ("HTL", "Regional station, DG specialist", 0.10, 1, 0.32, 5000, -0.04),
 ]
-MONTHS = pd.date_range(end=AS_OF - pd.Timedelta(days=1), periods=12, freq="MS")
+# The 12 most recent COMPLETE months before AS_OF (a part-month would skew KPIs).
+LAST_FULL_MONTH_END = AS_OF.normalize().replace(day=1) - pd.Timedelta(days=1)
+MONTHS = pd.date_range(end=LAST_FULL_MONTH_END, periods=12, freq="MS")
 
 
 def _orthogonal_quality() -> np.ndarray:

@@ -6,7 +6,7 @@ beyond pure seasonality, so the forecasting comparison is meaningful:
 
   volume(t) = background(t)                  # trucks, export build-up (daily cycle)
             + sum of arriving flights' cargo  # spread over the next few hours
-            x peak-season multiplier          # Oct -> Dec ramp
+            x peak-season multiplier          # mid-Oct -> Dec ramp
             x noise                           # persistent (AR(1)) + random
 
 Key design choice: the FLIGHT SCHEDULE is known in advance (airlines publish
@@ -17,7 +17,7 @@ of shock a seasonal-naive baseline cannot anticipate.
 import numpy as np
 import pandas as pd
 
-from config import AS_OF, HISTORY_HOURS, HORIZON, PRODUCTIVITY_T_PER_STAFF_HOUR, rng, shift_for_hour
+from config import AS_OF, HISTORY_HOURS, PEAK_START, HORIZON, PRODUCTIVITY_T_PER_STAFF_HOUR, rng, shift_for_hour
 
 # Weekly flight template: expected freighter arrivals per hour of day.
 # Four "banks" (waves of arrivals), the night bank is the heaviest.
@@ -37,9 +37,9 @@ def _background(hours: pd.DatetimeIndex) -> np.ndarray:
 
 
 def _peak_multiplier(hours: pd.DatetimeIndex) -> np.ndarray:
-    """Seasonal ramp: flat until 1 Oct, then rising ~1.5% per week into the
-    December peak. AS_OF (30 Nov) is therefore mid-peak."""
-    days_into_peak = (hours - pd.Timestamp("2026-10-01")).days.values.clip(min=0)
+    """Seasonal ramp: flat until PEAK_START (mid-October), then rising ~1.5%
+    per week into the December peak. AS_OF (14 Dec) is therefore mid-peak."""
+    days_into_peak = (hours - PEAK_START).days.values.clip(min=0)
     return 1 + 0.0022 * days_into_peak
 
 

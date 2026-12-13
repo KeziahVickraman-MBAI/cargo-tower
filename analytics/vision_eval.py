@@ -63,8 +63,10 @@ GATE = {
 # 1. Synthetic labelled test set
 # ----------------------------------------------------------------------------
 def awb_with_check_digit(serial7: int) -> str:
-    """IATA AWB: airline prefix + 7-digit serial + check digit (serial mod 7)."""
-    return f"618-{serial7:07d}{serial7 % 7}"
+    """AWB layout: prefix + 7-digit serial + check digit (serial mod 7).
+    The prefix is "SYN" (synthetic) rather than a 3-digit airline code, so no
+    label can be mistaken for a real carrier's waybill."""
+    return f"SYN-{serial7:07d}{serial7 % 7}"
 
 
 def _font(size: int):

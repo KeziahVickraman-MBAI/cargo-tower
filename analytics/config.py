@@ -15,11 +15,16 @@ SEED = 42
 
 # The moment the control tower "looks forward" from. History ends just before
 # this hour; the 48-hour forecast starts at this hour.
-AS_OF = pd.Timestamp("2026-11-30 00:00")
+AS_OF = pd.Timestamp("2026-12-14 00:00")  # a Monday
 
 # 26 weeks of hourly history is enough for weekly seasonality (lag-168) plus a
 # rolling backtest, while staying small enough to train in seconds.
 HISTORY_HOURS = 26 * 7 * 24
+
+# Peak season starts ramping 60 days before AS_OF (mid-October). Defining it
+# relative to AS_OF means moving AS_OF by whole weeks shifts the calendar
+# without changing the simulated series or any model metric.
+PEAK_START = AS_OF - pd.Timedelta(days=60)
 HORIZON = 48
 
 # Where the Next.js app reads its data from.

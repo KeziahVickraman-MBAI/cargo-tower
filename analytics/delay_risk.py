@@ -25,7 +25,7 @@ from config import AS_OF, SEED, rng
 PRODUCTS = ["General", "Perishable", "Pharma", "Dangerous goods", "Express", "E-commerce"]
 PRODUCT_P = [0.42, 0.14, 0.08, 0.06, 0.12, 0.18]
 PRODUCT_EFFECT = {"General": 0.0, "Perishable": 0.2, "Pharma": -0.4, "Dangerous goods": 0.6, "Express": -0.3, "E-commerce": 0.35}
-FLOWS = ["Import", "Export", "Transshipment"]
+FLOWS = ["Import", "Export", "Transhipment"]
 FEATURES = ["connection_h", "docs_complete", "hub_util", "weather", "inbound_delay_min",
             "weight_kg", "pieces", "product_code", "flow_code"]
 
@@ -36,8 +36,8 @@ def _make_shipments(n: int, start: pd.Timestamp, hours: int, util_by_hour: np.nd
     hr = g.integers(0, hours, n)
     product = g.choice(PRODUCTS, n, p=PRODUCT_P)
     flow = g.choice(FLOWS, n, p=[0.35, 0.35, 0.30])
-    # Connection time: transshipment cargo often has tight connections.
-    conn = np.where(flow == "Transshipment", g.gamma(2.0, 2.5, n), g.gamma(3.0, 3.0, n)).round(1) + 0.5
+    # Connection time: transhipment cargo often has tight connections.
+    conn = np.where(flow == "Transhipment", g.gamma(2.0, 2.5, n), g.gamma(3.0, 3.0, n)).round(1) + 0.5
     docs_complete = (g.random(n) > np.where(product == "Dangerous goods", 0.18, 0.08)).astype(int)
     inbound_delay = np.where(g.random(n) < 0.25, g.exponential(55, n), 0).clip(max=240).round()  # cap at 4h
     df = pd.DataFrame({
@@ -136,7 +136,7 @@ def run(history: pd.DataFrame, future: pd.DataFrame, forecast_result: dict) -> d
     up = _make_shipments(260, future.ts.iloc[0], len(fc), util_f, np.zeros(len(fc), dtype=int), g)
     up["risk"] = clf.predict_proba(up[FEATURES])[:, 1]
     up = up.sort_values("risk", ascending=False).reset_index(drop=True)
-    up["id"] = [f"AWB 618-{50000000 + i * 7919 % 9999999:08d}" for i in range(len(up))]
+    up["id"] = [f"AWB SYN-{50000000 + i * 7919 % 9999999:08d}" for i in range(len(up))]
 
     print(f"  delay risk: test AUC {roc_auc_score(test.delayed, p):.3f}, prevalence {test.delayed.mean():.1%}")
 
@@ -163,7 +163,8 @@ def run(history: pd.DataFrame, future: pd.DataFrame, forecast_result: dict) -> d
         "test_labels": test.delayed.astype(int).tolist(),
         "upcoming": [
             {"id": r.id, "arrival": r.arrival, "product": r["product"], "flow": r.flow,
-             "connection_h": r.connection_h, "risk": r.risk, "drivers": drivers(r)}
+             "connection_h": r.connection_h, "risk": r.risk, "drivers": drivers(r),
+             "docs_complete": int(r.docs_complete)}  # replaced by docs_missing in agent_context
             for _, r in up.iterrows()
         ],
         "upcoming_count": len(up),

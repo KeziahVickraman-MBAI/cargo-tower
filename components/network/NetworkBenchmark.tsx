@@ -10,12 +10,12 @@
 import { useState } from "react";
 import { METRICS, rank } from "@/lib/network";
 import type { NetworkData, NetworkMetric } from "@/lib/types-network";
-import { Card, KpiRow, Note, PageHeader, TableWrap } from "../ui";
+import { Card, KpiRow, Note, PageHeader, TableWrap, WhyItMatters } from "../ui";
 import { MixScatter, RankedBars, TrendChart } from "./NetworkCharts";
 
 const TERM_LABEL: Record<string, string> = {
   Intercept: "Intercept",
-  transship_share: "Transshipment share (0–1)",
+  transship_share: "Transhipment share (0–1)",
   automation: "Automation level (per step, 1–5)",
   special_share: "Special-cargo share (0–1)",
 };
@@ -55,6 +55,9 @@ export default function NetworkBenchmark({ data }: { data: NetworkData }) {
         title="Network intelligence"
         subtitle="Benchmark of 8 fictional stations over the last 12 months: throughput per staff-hour, dwell time and SLA, with a mix-adjusted view so stations are compared fairly."
       />
+      <WhyItMatters section="what-i-would-validate-with-real-data" linkText="Pilot first, then scale">
+        A ranking by raw productivity rewards the stations with the easiest cargo mix. Adjusting for mix and automation shows which stations are genuinely ahead, so their practices can be piloted with one team and then scaled across the network.
+      </WhyItMatters>
 
       <KpiRow
         items={[
@@ -128,7 +131,7 @@ export default function NetworkBenchmark({ data }: { data: NetworkData }) {
             </tbody>
           </table>
           <Note>
-            Why adjust: a transshipment-heavy, automated hub naturally moves more tonnes per staff-hour than a small station handling
+            Why adjust: a transhipment-heavy, automated hub naturally moves more tonnes per staff-hour than a small station handling
             pharma and dangerous goods. Ranking raw throughput would blame {rawLast.code} for its cargo mix. With only 8 stations the
             coefficients are indicative; {over.code} is the strongest performer relative to its mix (+{over.residual_pct.toFixed(0)}%).
           </Note>
@@ -149,7 +152,7 @@ export default function NetworkBenchmark({ data }: { data: NetworkData }) {
                 <th className="py-2 pr-3 text-right font-medium">Gap to best</th>
                 <th className="py-2 pr-3 text-right font-medium">Dwell</th>
                 <th className="py-2 pr-3 text-right font-medium">SLA</th>
-                <th className="py-2 pr-3 text-right font-medium">Transship / auto / special</th>
+                <th className="py-2 pr-3 text-right font-medium">Tranship / auto / special</th>
                 <th className="py-2 text-right font-medium">vs mix</th>
               </tr>
             </thead>

@@ -65,6 +65,24 @@ export interface UpcomingShipment {
   connection_h: number;
   risk: number;
   drivers: string[];
+  /** fictional forwarder and airline, used by the simulated agent workflow */
+  forwarder: string;
+  airline: string;
+  /** documents still missing (empty when complete) */
+  docs_missing: string[];
+}
+
+export interface StandbyStaff {
+  id: string;
+  shift: string;
+  skills: string[];
+  /** hours since the end of their last shift */
+  rest_h: number;
+}
+
+export interface AgentContext {
+  min_rest_h: number;
+  standby: StandbyStaff[];
 }
 
 export interface DelayRisk {
@@ -100,4 +118,5 @@ export interface EarlyWarningData {
   backtest: Backtest;
   feature_importance: { feature: string; importance: number }[];
   delay_risk: DelayRisk;
+  agent: AgentContext;
 }

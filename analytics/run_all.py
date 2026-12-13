@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from common import write_json  # noqa: E402
 from config import AS_OF, PRODUCTIVITY_T_PER_STAFF_HOUR, SEED, SHIFTS, TIERS  # noqa: E402
-import data_gen, forecast, delay_risk, manpower, flow, vision_eval, documents, network  # noqa: E402,E401
+import data_gen, forecast, delay_risk, agent_context, manpower, flow, vision_eval, documents, network  # noqa: E402,E401
 
 META = {"as_of": AS_OF, "seed": SEED, "synthetic": True}
 
@@ -33,8 +33,9 @@ def main():
     print("[2/7] Page 1: forecast + rolling backtest, delay-risk model")
     fc = forecast.run(history, future)
     dr = delay_risk.run(history, future, fc)
+    agent = agent_context.run(dr)  # standby roster + forwarder/airline/missing docs (own rng stream)
     meta = {**META, "tiers": TIERS, "shifts": SHIFTS, "productivity": PRODUCTIVITY_T_PER_STAFF_HOUR, "unit": "tonnes/hour"}
-    write_json("early_warning.json", {"meta": meta, **fc, "delay_risk": dr})
+    write_json("early_warning.json", {"meta": meta, **fc, "delay_risk": dr, "agent": agent})
 
     print("[3/7] Page 2: manpower planning (Holt-Winters, statsmodels)")
     write_json("manpower.json", {"meta": {**META, "unit": "tonnes/shift"}, **manpower.run(history, future)})

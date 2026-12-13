@@ -24,7 +24,7 @@ from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.inspection import permutation_importance
 
 from common import mae, mape, wape
-from config import HORIZON, SEED
+from config import HORIZON, PEAK_START, SEED
 
 FEATURES = [
     "lag_1", "lag_24", "lag_168", "roll_mean_24", "roll_mean_168",
@@ -108,7 +108,7 @@ def exog(df: pd.DataFrame) -> dict:
         "dow": df["ts"].dt.day_of_week.to_numpy(),
         "sched": df["scheduled_flights"].to_numpy(),
         "weather": df["weather"].to_numpy(),
-        "peak_days": ((df["ts"] - pd.Timestamp("2026-10-01")).dt.days.clip(lower=0)).to_numpy(),
+        "peak_days": ((df["ts"] - PEAK_START).dt.days.clip(lower=0)).to_numpy(),
     }
 
 

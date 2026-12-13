@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react";
 import { evaluateRules, issuesByRule } from "@/lib/documents";
 import type { DocumentsData } from "@/lib/types-documents";
-import { Card, KpiRow, Note, PageHeader, TableWrap } from "../ui";
+import { Card, KpiRow, Note, PageHeader, TableWrap, WhyItMatters } from "../ui";
 import { ACCURACY_TARGET, FieldAccuracyChart, IssuesByRuleChart } from "./DocCharts";
 import DocViewer from "./DocViewer";
 
@@ -44,6 +44,9 @@ export default function DocumentsPage({ data }: { data: DocumentsData }) {
         title="Document & process AI"
         subtitle={`${data.n_docs} synthetic air waybills read from noisy scan text, extracted into a fixed schema, scored field by field, then checked against pre-customs rules before the cargo arrives.`}
       />
+      <WhyItMatters section="where-generative-ai-fits" linkText="Where document AI fits">
+        Missing or inconsistent paperwork can put a shipment on customs hold and cost it its flight. Extracting air waybill fields into a fixed schema and checking them against the other documents flags problems while there is still time to fix them.
+      </WhyItMatters>
 
       <KpiRow
         items={[

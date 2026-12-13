@@ -13,7 +13,7 @@ import { Bar, BarChart, CartesianGrid, Legend, Line, LineChart, ReferenceLine, R
 import { C, axisProps, gridProps, legendText } from "@/lib/chartTheme";
 import type { GateKey, ItemResult, LiveEvalResult, ModelResult, VisionEvalData } from "@/lib/types-vision";
 import { ChartTooltip } from "../ChartTooltip";
-import { Card, KpiRow, Note, PageHeader, TableWrap } from "../ui";
+import { Card, KpiRow, Note, PageHeader, TableWrap, WhyItMatters } from "../ui";
 
 const pct = (x: number) => `${(x * 100).toFixed(0)}%`;
 const SERIES = [C.teal, C.slate]; // model A, model B (identity, not status)
@@ -135,6 +135,9 @@ export default function VisionEval({ data }: { data: VisionEvalData }) {
           ))}
         </div>
       </PageHeader>
+      <WhyItMatters section="where-generative-ai-fits" linkText="Why evaluation comes first">
+        Computer vision can read labels, spot damage and estimate dimensions, but only a measured model should be trusted on the floor. This harness scores each candidate on a fixed, labelled test set against a clear deploy threshold before any rollout.
+      </WhyItMatters>
 
       <KpiRow
         items={[

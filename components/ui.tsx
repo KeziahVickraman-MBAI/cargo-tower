@@ -3,6 +3,7 @@
  * page header, KPI row, chart card, tier badge, data table wrapper.
  * No client-side state here, so these work in server and client components.
  */
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Tier } from "@/lib/types";
 
@@ -103,4 +104,20 @@ export function TableWrap({ children }: { children: ReactNode }) {
 
 export function Note({ children }: { children: ReactNode }) {
   return <p className="mt-3 text-xs leading-relaxed text-muted">{children}</p>;
+}
+
+/**
+ * "Why this matters" intro under each page header: 2-3 sentences on the
+ * business reason for the use case, linking to the matching Approach section.
+ */
+export function WhyItMatters({ children, section, linkText }: { children: ReactNode; section: string; linkText: string }) {
+  return (
+    <aside aria-label="Why this matters" className="max-w-3xl rounded-r-lg border-l-4 border-teal bg-surface py-2.5 pr-4 pl-4 text-sm leading-relaxed">
+      <span className="font-semibold text-ink">Why this matters. </span>
+      <span className="text-ink/80">{children}</span>{" "}
+      <Link href={`/approach#${section}`} className="font-medium whitespace-nowrap text-teal-ink underline decoration-teal/40 underline-offset-2 hover:decoration-teal">
+        {linkText} →
+      </Link>
+    </aside>
+  );
 }

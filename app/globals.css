@@ -11,6 +11,7 @@
 @theme {
   --color-teal: #0d9488;
   --color-teal-soft: #ccfbf1;
+  --color-teal-ink: #0f766e; /* darker teal for small link text (5.5:1 on white) */
   --color-claret: #a3123a;
   --color-claret-soft: #fde7ec;
   --color-amber: #d97706;
@@ -26,6 +27,10 @@
 
 :root {
   color-scheme: light;
+}
+
+html {
+  scroll-padding-top: 5rem; /* keep anchor targets clear of the sticky mobile bar */
 }
 
 body {

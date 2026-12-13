@@ -129,6 +129,7 @@ export interface Alert {
   end: string; // last hour in window (inclusive)
   window: string; // human label
   hours: number;
+  worstTs: string; // the hour with the highest utilisation (the gap is sized here)
   tier: Tier;
   peakUtil: number;
   peakUtilHi: number;
@@ -181,6 +182,7 @@ export function buildAlerts(hours: HourState[], meta: Meta): Alert[] {
       end: win[win.length - 1].ts,
       window: `${fmtDayHour(win[0].ts)}–${fmtHour(nextHour(win[win.length - 1].ts))}`,
       hours: hrs,
+      worstTs: worst.ts,
       tier,
       peakUtil: worst.util,
       peakUtilHi: worst.utilHi,

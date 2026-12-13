@@ -95,7 +95,7 @@ def make_truth(g: np.random.Generator) -> list[dict]:
         orig, dest = g.choice(AIRPORTS, 2, replace=False)
         hs_bad = g.random() < 0.06
         t = {
-            "awb": f"618-{serial}{cd}",
+            "awb": f"SYN-{serial}{cd}",  # SYN- = synthetic; never a real airline prefix
             "shipper": str(g.choice(SHIPPERS)),
             "consignee": "" if g.random() < 0.03 else str(g.choice(CONSIGNEES)),
             "origin": str(orig), "destination": str(dest),
@@ -198,9 +198,10 @@ class RegexExtractor(Extractor):
 
     def extract(self, text: str) -> dict:
         out = {f: "" for f in FIELDS}
-        m = re.search(r"AWB No:\s*([0-9OIS]{3}-[0-9OIS]{8})", text)
+        m = re.search(r"AWB No:\s*SYN-([0-9OIS]{8})", text)
         if m:
-            out["awb"] = self._digits(m.group(1))
+            # Only the serial is numeric; the "SYN" prefix must not be "fixed" to 5YN.
+            out["awb"] = "SYN-" + self._digits(m.group(1))
         # (No fallback when the "AWB No:" label is missing: a known baseline gap.)
         out["shipper"] = self._after_label(text, r"Shipper's Name and Address")
         out["consignee"] = self._after_label(text, r"Consignee's Name and Address")
@@ -247,7 +248,7 @@ def field_correct(field: str, pred, truth) -> bool:
 
 
 def awb_valid(awb: str) -> bool:
-    m = re.fullmatch(r"\d{3}-(\d{7})(\d)", awb or "")
+    m = re.fullmatch(r"SYN-(\d{7})(\d)", awb or "")
     return bool(m) and check_digit(int(m.group(1))) == int(m.group(2))
 
 

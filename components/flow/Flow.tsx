@@ -9,7 +9,7 @@
 import { useMemo, useState } from "react";
 import { erlangC } from "@/lib/flow";
 import type { FlowData } from "@/lib/types-flow";
-import { Card, KpiRow, Note, PageHeader, TableWrap } from "../ui";
+import { Card, KpiRow, Note, PageHeader, TableWrap, WhyItMatters } from "../ui";
 import { ArrivalsChart, DockWaitChart, ErlangChart, UldFillChart, UrgentByZoneChart } from "./FlowCharts";
 
 const WAIT_CAP = 60; // y-axis cap (minutes) for the Erlang chart; unstable hours plot at the cap
@@ -60,6 +60,9 @@ export default function Flow({ data }: { data: FlowData }) {
         title="Flow optimisation"
         subtitle="Three simple, explainable heuristics against current practice on the same synthetic inputs: where to store cargo, how to build ULDs, and how to stop trucks queuing at the docks."
       />
+      <WhyItMatters section="what-others-are-doing" linkText="How leading hubs rehearse changes">
+        Space, ULD build-up and dock time are fixed in the short run, so better sequencing is the cheapest capacity a terminal can find. These what-ifs test slotting, bin-packing and truck appointments before anything changes on the floor.
+      </WhyItMatters>
 
       <KpiRow
         items={[
@@ -102,6 +105,7 @@ export default function Flow({ data }: { data: FlowData }) {
                   <tr key={z.zone} className="border-b border-line last:border-0">
                     <td className="py-1.5 pr-3">
                       <span className="font-medium">Zone {z.zone}</span>
+                      <span className="sr-only"> – </span>
                       <span className="block text-xs text-muted">{z.slots} slots · {z.dist_min}–{z.dist_max} m</span>
                     </td>
                     {s.matrix.filter((m) => m.zone === z.zone).map((m) => (

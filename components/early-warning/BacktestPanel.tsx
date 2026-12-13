@@ -74,14 +74,14 @@ export function MetricsTable({ bt }: { bt: Backtest }) {
 }
 
 export function ImportanceChart({ items }: { items: { feature: string; importance: number }[] }) {
-  const data = items.slice(0, 7).map((d) => ({ name: FEATURE_LABELS[d.feature] ?? d.feature, value: Math.max(0, d.importance) }));
+  const data = items.slice(0, 6).map((d) => ({ name: FEATURE_LABELS[d.feature] ?? d.feature, value: Math.max(0, d.importance) }));
   return (
-    <div className="h-56">
+    <div className="h-52">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} layout="vertical" margin={{ top: 0, right: 16, bottom: 0, left: 8 }} barCategoryGap={4}>
           <CartesianGrid {...gridProps} horizontal={false} vertical />
-          <XAxis type="number" {...axisProps} unit="t" />
-          <YAxis type="category" dataKey="name" {...axisProps} width={120} />
+          <XAxis type="number" {...axisProps} tickFormatter={(v: number) => `${v.toFixed(1)} t`} />
+          <YAxis type="category" dataKey="name" {...axisProps} width={128} />
           <Tooltip cursor={{ fill: "#f1f5f9" }} content={<ChartTooltip format={(v) => `+${v.toFixed(2)} t MAE`} />} />
           <Bar dataKey="value" name="MAE increase when shuffled" fill={C.teal} radius={[0, 3, 3, 0]} isAnimationActive={false} />
         </BarChart>

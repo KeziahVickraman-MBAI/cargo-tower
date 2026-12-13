@@ -31,11 +31,17 @@ export function hourOf(ts: string): number {
   return parts(ts).hour;
 }
 
-/** "Mon 30 Nov" */
+/** "Mon 14 Dec" */
 export function fmtDate(ts: string): string {
   const p = parts(ts);
   const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   return `${DAYS[p.dow]} ${p.day} ${months[p.m - 1]}`;
+}
+
+/** "As of Mon 14 Dec 2026, 00:00" — the single as-of line used in page footers. */
+export function fmtAsOf(ts: string): string {
+  const p = parts(ts);
+  return `As of ${fmtDate(ts)} ${p.y}, ${p.hhmm}`;
 }
 
 export const pct = (x: number, digits = 0) => `${(x * 100).toFixed(digits)}%`;

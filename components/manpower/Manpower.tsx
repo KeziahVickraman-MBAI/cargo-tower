@@ -8,9 +8,9 @@
  */
 import { useMemo, useState } from "react";
 import { planShifts, projectWarehouse, type Levers } from "@/lib/manpower";
-import { fmtDate, fmtDayHour } from "@/lib/format";
+import { fmtAsOf, fmtDate, fmtDayHour } from "@/lib/format";
 import type { ManpowerData, ShiftName } from "@/lib/types-manpower";
-import { Card, KpiRow, Note, PageHeader, TableWrap } from "../ui";
+import { Card, KpiRow, Note, PageHeader, TableWrap, WhyItMatters } from "../ui";
 import { BacktestChart, StaffChart, WarehouseChart, WorkloadChart, type ShiftSummary } from "./ManpowerCharts";
 
 function Slider({
@@ -92,6 +92,9 @@ export default function Manpower({ data }: { data: ManpowerData }) {
         title="Forecasting & manpower planning"
         subtitle={`14-day shift-level workload forecast from ${fmtDate(data.meta.as_of)}, turned into staff needed at ${data.planning.target_util * 100}% target utilisation, the roster gap, and warehouse days-to-congestion.`}
       />
+      <WhyItMatters section="why-this-matters-now" linkText="Why productivity is the margin lever">
+        Margin targets depend on handling more cargo without adding people at the same rate. Turning a two-week workload forecast into a shift-by-shift staffing need shows where overtime and standby crews are really needed, and where they are not.
+      </WhyItMatters>
 
       <KpiRow
         items={[
@@ -243,7 +246,7 @@ export default function Manpower({ data }: { data: ManpowerData }) {
       </Card>
 
       <p className="text-xs text-muted">
-        Synthetic sample data · seed {data.meta.seed} · as of {fmtDate(data.meta.as_of)} · roster: Day {data.planning.roster.Day}, Evening{" "}
+        {fmtAsOf(data.meta.as_of)} · synthetic sample data, seed {data.meta.seed} · roster: Day {data.planning.roster.Day}, Evening{" "}
         {data.planning.roster.Evening}, Night {data.planning.roster.Night}.
       </p>
     </div>
