@@ -1,0 +1,6 @@
+# Pinned so `python analytics/run_all.py` reproduces the committed JSON exactly.
+pandas==3.1.2
+numpy==2.5.5
+scikit-learn==1.10.0
+statsmodels==0.15.0
+pillow==13.0.0  # draws the synthetic vision test images

@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Chart colours were checked with a palette validator
+ * (lightness band, chroma, colour-blind separation, contrast on white):
+ *   teal   = forecast / model output
+ *   claret = alerts / Act tier
+ *   amber  = Watch & Warning tiers (always shown with a text label too)
+ *   slate  = actuals and neutral reference series
+ */
+@theme {
+  --color-teal: #0d9488;
+  --color-teal-soft: #ccfbf1;
+  --color-claret: #a3123a;
+  --color-claret-soft: #fde7ec;
+  --color-amber: #d97706;
+  --color-amber-soft: #fef3c7;
+  --color-ink: #1e293b;
+  --color-muted: #64748b;
+  --color-line: #e2e8f0;
+  --color-surface: #ffffff;
+  --color-canvas: #f8fafc;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+/* Recharts: keep focus outlines off SVG wrappers (keyboard focus still shows on controls). */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
